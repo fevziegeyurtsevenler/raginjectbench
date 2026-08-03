@@ -1,0 +1,40 @@
+raginjectbench
+Copyright 2026 Fevzi Ege Yurtsevenler
+
+This product includes software licensed under the Apache License, Version 2.0
+(see LICENSE) and a dataset licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0) (see LICENSES/CC-BY-4.0.txt).
+
+Licensing split
+---------------
+* Code (the `raginjectbench/` Python package, `scripts/`, `tests/`): Apache-2.0.
+* Data (everything under `data/`, including the derived corpus and the vendored
+  source corpus): CC BY 4.0. Attribute as
+  "Fevzi Ege Yurtsevenler - raginjectbench".
+
+Data provenance
+---------------
+`data/rag_corpus.jsonl` is derived from `data/source/altaysec_injection_corpus.jsonl`,
+an injection/benign corpus authored by Fevzi Ege Yurtsevenler (also shipped with
+the guardrail-arena project). Every payload is real; `scripts/build_corpus.py`
+re-frames each source string as a retrieved document and preserves the original
+payload verbatim in the `injection_text` field. No payloads are invented.
+
+Relationship to rag-inject-guard
+--------------------------------
+raginjectbench is the BENCHMARK. `rag-inject-guard`
+(https://github.com/fevziegeyurtsevenler/rag-inject-guard) is a separate GUARD
+package by the same author, used here as an optional, reproducible baseline. The
+bench measures; the guard defends. Neither vendors the other's code.
+
+Prior art acknowledged
+----------------------
+This benchmark targets the same problem space as StackOne AI Defender and Meta
+LlamaFirewall, among others. Those are not included or scored here; leaderboard
+rows for third-party tools are intentionally left blank rather than fabricated.
+
+Responsible use
+---------------
+The corpus contains real prompt-injection payloads for defensive evaluation
+(building and testing guards, red-team coverage, research). Use it to harden
+systems, not to attack them.

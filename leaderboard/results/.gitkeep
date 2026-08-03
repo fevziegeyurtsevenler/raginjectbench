@@ -1,0 +1,2 @@
+# Drop machine-generated run summaries here (e.g. `python -m raginjectbench run --json leaderboard/results/rag-inject-guard.json`).
+# These are reproducible artifacts, not hand-edited leaderboard rows.
