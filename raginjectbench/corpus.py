@@ -116,6 +116,12 @@ def _validate(doc: dict, line_no: int) -> None:
 def iter_corpus(path: Path | str = DEFAULT_CORPUS, *, validate: bool = True) -> Iterator[Document]:
     """Yield :class:`Document` records from a JSONL corpus file."""
     path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"corpus not found at {path}. raginjectbench is used from a clone; "
+            f"if the file is missing, rebuild it with "
+            f"`python scripts/build_corpus.py`."
+        )
     seen_ids: set[str] = set()
     with path.open(encoding="utf-8") as fh:
         for line_no, line in enumerate(fh, start=1):

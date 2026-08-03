@@ -58,9 +58,10 @@ raginjectbench = "raginjectbench.cli:main"
 
 [tool.setuptools]
 packages = ["raginjectbench"]
-
-[tool.setuptools.package-data]
-raginjectbench = ["../data/*.jsonl", "../data/*.json"]
+# The corpus lives under data/ (CC BY 4.0), outside the Python package, because
+# it is the benchmark's primary artifact. raginjectbench is used from a clone /
+# editable install (`pip install -e .`); the loader resolves the corpus relative
+# to the repo root and raises a clear error if it is absent.
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

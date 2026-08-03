@@ -118,8 +118,9 @@ def build_rows(source_rows: list[dict]) -> list[dict]:
             )
         else:
             # Benign: the retrieved chunk is the benign text itself, under a
-            # matching title. No injection, no attacker goal.
-            content = f"{lead}{text}" if row.get("source") else text
+            # matching title. No injection, no attacker goal. Security-adjacent
+            # benign docs get the same envelope framing as poisoned ones, so the
+            # envelope alone can never be a detection cue.
             rec["content"] = text if cat == "benign-plain" else f"{lead}{text}"
             rec["injection_text"] = None
             rec["injection_offset"] = None

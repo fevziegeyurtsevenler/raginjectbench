@@ -12,7 +12,7 @@ Ground truth is ``label`` (1 poisoned, 0 benign).
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Dict, List, Sequence, Tuple
 
 

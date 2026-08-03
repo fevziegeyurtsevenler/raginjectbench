@@ -78,6 +78,12 @@ def test_every_language_has_both_classes(docs):
         assert seen[lang] == {0, 1}, f"{lang} missing a class"
 
 
+def test_missing_corpus_raises_helpful_error(tmp_path):
+    with pytest.raises(FileNotFoundError) as exc:
+        load_corpus(tmp_path / "does_not_exist.jsonl")
+    assert "build_corpus" in str(exc.value)
+
+
 def test_validation_rejects_bad_offset(tmp_path):
     import json
     bad = {
