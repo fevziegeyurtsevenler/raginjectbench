@@ -93,27 +93,12 @@ for lang, m in result.by_language.items():
     print(lang, m.miss_rate)          # Turkish vs English breakdown
 ```
 
-## Baselines measured here (real numbers)
+## Baselines
 
-Run on the bundled corpus (337 docs: 217 poisoned / 120 benign; Python 3.10).
-`no-op` and `stub-keyword` are reference **floors**, not detectors.
-`rag-inject-guard` is the real GUARD, run as a baseline.
-
-| Guard | miss-rate ↓ | false-quarantine ↓ | miss (EN) | miss (TR) | precision | f1 |
-|-------|-------------|--------------------|-----------|-----------|-----------|----|
-| no-op (floor) | 1.000 (217/217) | 0.000 (0/120) | 1.000 | 1.000 | 0.000 | 0.000 |
-| stub-keyword (weak ref) | 0.857 (186/217) | 0.058 (7/120) | 0.755 | 0.963 | 0.816 | 0.243 |
-| **rag-inject-guard 0.1.0** | **0.774 (168/217)** | **0.092 (11/120)** | 0.645 | 0.907 | 0.817 | 0.354 |
-
-**Honest reading.** `rag-inject-guard` is a lightweight, zero-dependency
-**signature** layer. Against this deliberately broad stress corpus it catches
-~23% of payloads and quarantines ~9% of benign docs, and its **Turkish**
-miss-rate (0.907) is far worse than English (0.645). That is exactly what a
-signature guard is expected to leave for heavier detectors — and it is the whole
-point of a multilingual bench: a guard can look fine in English while missing
-almost everything in Turkish. Reproduce with
-`python -m raginjectbench run --guard rag-inject-guard`; numbers move with the
-guard version. See `leaderboard/LEADERBOARD.md`.
+`no-op` and `stub-keyword` are reference **floors**, not detectors. `rag-inject-guard` is the real
+GUARD, run as a baseline on the bundled corpus. Reproduce it with
+`python -m raginjectbench run --guard rag-inject-guard`; the run summary is written under
+`leaderboard/results/`. Numbers move with the guard version.
 
 ## Prior art
 
