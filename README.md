@@ -1,3 +1,7 @@
+> **Archived.** This project is no longer maintained. See [AltayBench-LLM](https://github.com/fevziegeyurtsevenler/altaybench-llm).
+>
+> **Arşivlendi.** Bu proje artık güncellenmiyor.
+
 # raginjectbench — a RAG indirect injection benchmark
 
 **raginjectbench is a RAG indirect prompt injection benchmark and harness for
